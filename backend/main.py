@@ -13,7 +13,7 @@ MAX_BET=int(os.getenv("MAX_BET","100"))
 START=int(os.getenv("START_BALANCE","1000"))
 ORIGINS=[x.strip() for x in os.getenv("ALLOWED_ORIGINS","*").split(",") if x.strip()]
 app=FastAPI(title="GiftStars API")
-app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_credentials=False,
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=False,
                    allow_methods=["GET","POST","OPTIONS"], allow_headers=["*"])
 
 @contextmanager
